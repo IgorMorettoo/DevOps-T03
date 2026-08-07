@@ -13,8 +13,11 @@ def calcular_total(itens, desconto_percentual=0, cupom=None):
         for preco_unitario, quantidade in itens
     )
 
-    if cupom == "DEVOPS10":
-        desconto_percentual += 10
+    if cupom is not None:
+        if cupom.upper() == "DEVOPS10":
+            desconto_percentual += 10
+        else:
+            raise ValueError("Cupom inválido.")
 
     total = subtotal - (subtotal * desconto_percentual / 100)
 
